@@ -211,3 +211,4 @@ a.cell{text-decoration:none}
 .gloss{font:500 12.5px/1.5 "IBM Plex Mono",monospace;color:var(--ink-2);margin:-12px 0 24px;max-width:46em}
 .tip+.gloss{margin-top:-14px}
 .path.ready .strip i{background:var(--line)}.path.ready:hover .strip i{background:var(--s2)}.path.ready .strip i.on{background:var(--s4)}
+.ans{font-size:15px}.ans summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:36px;display:inline-flex;align-items:center}.ans span{font:600 16px "IBM Plex Mono",monospace;margin-left:8px;color:var(--ink)}
