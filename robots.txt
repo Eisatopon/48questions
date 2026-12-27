@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://48questions.com/sitemap.xml
