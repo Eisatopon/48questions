@@ -37,6 +37,16 @@
     if (!Object.keys(done).length) return;
     if (window.confirm('Clear your progress on this path?')) { done = {}; save(); update(); }
   });
+  document.getElementById('random').addEventListener('click', function () {
+    var first = D.uids.findIndex(function (u) { return !done[u]; });
+    if (first < 0) first = Math.floor(Math.random() * 48);
+    var s = Math.floor(first / 12), pool = [];
+    for (var i = s * 12; i < s * 12 + 12; i++) if (!done[D.uids[i]]) pool.push(i + 1);
+    if (!pool.length) for (var j = 1; j <= 48; j++) pool.push(j);
+    var n = pool[Math.floor(Math.random() * pool.length)], el = document.getElementById('p' + n);
+    history.replaceState(null, '', '#p' + n); el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  });
   var top = document.getElementById('totop'), board = document.getElementById('board');
   function onScroll() { top.classList.toggle('show', board.getBoundingClientRect().bottom < 0); }
   window.addEventListener('scroll', onScroll, { passive: true });

@@ -212,3 +212,5 @@ a.cell{text-decoration:none}
 .tip+.gloss{margin-top:-14px}
 .path.ready .strip i{background:var(--line)}.path.ready:hover .strip i{background:var(--s2)}.path.ready .strip i.on{background:var(--s4)}
 .ans{font-size:15px}.ans summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:36px;display:inline-flex;align-items:center}.ans span{font:600 16px "IBM Plex Mono",monospace;margin-left:8px;color:var(--ink)}
+@keyframes q48flash{0%{box-shadow:0 0 0 4px var(--red)}100%{box-shadow:0 0 0 0 transparent}}.prob.flash{animation:q48flash 1.6s ease-out}
+button.btn{font-family:inherit}

@@ -18,4 +18,12 @@
       document.getElementById('bar').style.width = (k / 48 * 100) + '%';
     }
   });
+  document.getElementById('random').addEventListener('click', function () {
+    var slugs = Object.keys(D.paths), slug = slugs[Math.floor(Math.random() * slugs.length)];
+    var P = D.paths[slug], done = get(slug), pool = [];
+    var first = P.uids.findIndex(function (u) { return !done[u]; }), s = first < 0 ? 0 : Math.floor(first / 12);
+    for (var i = s * 12; i < s * 12 + 12; i++) if (!done[P.uids[i]]) pool.push(i + 1);
+    if (!pool.length) for (var j = 1; j <= 48; j++) pool.push(j);
+    location.href = P.href + '#p' + pool[Math.floor(Math.random() * pool.length)];
+  });
 })();
